@@ -16,8 +16,8 @@ const DB_KEYS = {
   const defaultUsers = [
     {
       id: 1,
-      username: 'DrShinde',
-      password: 'HMS.User@2024',
+      username: 'shindedr',
+      password: '123456789',
       fullName: 'Dr. Manik Shinde',
       qualification: '',
       role: 'Doctor'
@@ -176,4 +176,5 @@ window.HMSStorage = {
     localStorage.setItem(DB_KEYS.EXPENSES, JSON.stringify([]));
     return true;
   }
+
 };
