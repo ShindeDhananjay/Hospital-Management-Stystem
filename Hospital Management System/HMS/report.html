@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Analysis - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link active">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h2>Financial Analysis</h2>
+        <div class="actions" style="display: flex; gap: 10px; align-items: center;">
+          <select id="periodFilter" class="form-control" style="width: auto; padding: 8px; cursor: pointer;">
+            <option value="all">All Time</option>
+            <option value="this_year">This Year</option>
+            <option value="last_year">Last Year</option>
+          </select>
+          <button onclick="window.print()" class="btn-submit" style="padding: 8px 20px; background: #333;">Print</button>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="card">
+          <div class="card-label">Total Income</div>
+          <div class="card-val" id="total-income" style="color: #28a745;">₹0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total Expenses</div>
+          <div class="card-val" id="total-expense" style="color: #dc3545;">₹0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Net Profit (Real)</div>
+          <div class="card-val" id="net-profit" style="color: #008080;">₹0</div>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <h3>Monthly Income Breakdown</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Patients</th>
+              <th>Total Income</th>
+            </tr>
+          </thead>
+          <tbody id="finance-body">
+            <!-- JS Populated -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>

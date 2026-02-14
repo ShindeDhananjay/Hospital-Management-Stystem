@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Reports & Analytics - Dak Management System">
+  <meta name="keywords" content="dak, government, reports, analytics, charts">
+  <meta name="author" content="Shevgaon Sub Division">
+  
+  <title>Reports - Dak Management System | Shevgaon Sub Division</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/emblem.png">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- CSS Files - Link in Order -->
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+  
+  <!-- ============================================
+       APP WRAPPER (Fullscreen)
+       ============================================ -->
+  <div class="app-wrapper">
+    
+    <!-- ============================================
+         HEADER / TOP BAR
+         ============================================ -->
+    <header class="app-header">
+      
+      <!-- Header Left - Logo & Title -->
+      <div class="header-left">
+        <!-- Letter Card Logo -->
+        <svg class="header-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="25" width="70" height="50" rx="5" fill="#FFB81C" stroke="#003399" stroke-width="3"/>
+          <path d="M15 25 L50 55 L85 25" fill="none" stroke="#003399" stroke-width="3"/>
+        </svg>
+        
+        <div class="header-title">
+          <h1>Dak Management System</h1>
+          <p>Shevgaon Sub Division</p>
+        </div>
+      </div>
+      
+      <!-- Header Right - User Info & Logout -->
+      <div class="header-right">
+        
+        <!-- User Info -->
+        <div class="header-user">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-role" id="userRole">Role</div>
+          </div>
+        </div>
+        
+        <!-- Logout Button -->
+        <button class="logout-btn" id="logoutBtn">
+          <span>🚪</span> Logout
+        </button>
+        
+      </div>
+      
+    </header>
+    
+    <!-- ============================================
+         MAIN CONTENT AREA (Sidebar + Content)
+         ============================================ -->
+    <main class="app-main">
+      
+      <!-- ============================================
+           SIDEBAR NAVIGATION
+           ============================================ -->
+      <aside class="app-sidebar">
+        <nav class="sidebar-nav">
+          
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          
+          <a href="add_dak.html" class="nav-item">
+            <span class="nav-icon">➕</span>
+            <span>Add Dak</span>
+          </a>
+          
+          <a href="view_dak.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Pending Task</span>
+          </a>
+          
+          <a href="reports.html" class="nav-item active admin-only">
+            <span class="nav-icon">📈</span>
+            <span>Reports</span>
+          </a>
+          
+          <a href="settings.html" class="nav-item admin-only">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </a>
+          
+          <a href="about.html" class="nav-item">
+            <span class="nav-icon">ℹ️</span>
+            <span>About Us</span>
+          </a>
+          
+        </nav>
+      </aside>
+      
+      <!-- ============================================
+           CONTENT AREA
+           ============================================ -->
+      <section class="app-content">
+        
+        <!-- Content Header -->
+        <div class="content-header">
+          <h2 class="content-title">System Reports</h2>
+          <div class="content-breadcrumb">
+            <span>Home</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>Reports</span>
+          </div>
+        </div>
+        
+        <!-- Content Body -->
+        <div class="content-body">
+          
+          <!-- Charts Grid -->
+          <div class="form-row">
+            
+            <!-- Chart 1: Incoming vs Outgoing -->
+            <div class="card" style="flex: 1;">
+              <div class="card-header">
+                📊 Dak Type Distribution
+              </div>
+              <div class="card-body">
+                <canvas id="typeChart" height="250"></canvas>
+              </div>
+            </div>
+            
+            <!-- Chart 2: Action Type (RD vs NRD) -->
+            <div class="card" style="flex: 1;">
+              <div class="card-header">
+                ⚡ Action Type Breakdown (Incoming)
+              </div>
+              <div class="card-body">
+                <canvas id="actionChart" height="250"></canvas>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Chart 3: Weekly Activity -->
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+              📅 Weekly Activity (Last 7 Days)
+            </div>
+            <div class="card-body">
+              <canvas id="weeklyChart" height="100"></canvas>
+            </div>
+          </div>
+          
+          <!-- Summary Table -->
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+              📋 Statistical Summary
+            </div>
+            <div class="card-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody id="summaryTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Print Report Button -->
+          <div class="form-actions" style="justify-content: center;">
+            <button class="btn btn-primary" onclick="window.print()">
+              🖨️ Print Report
+            </button>
+          </div>
+          
+        </div>
+        
+      </section>
+      
+    </main>
+    
+  </div>
+  
+  <!-- Mobile Menu Toggle Button -->
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()">
+    ☰
+  </button>
+  
+  <!-- ============================================
+       JAVASCRIPT FILES - Link in Order
+       ============================================ -->
+  
+  <!-- Core backend files -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- Page-specific file -->
+  <script src="assets/js/reports.js"></script>
+  
+  <!-- Mobile menu toggle script -->
+  <script>
+    function toggleMobileMenu() {
+      const sidebar = document.querySelector('.app-sidebar');
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      
+      if (sidebar) {
+        sidebar.classList.toggle('open');
+        toggleBtn.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+      }
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const sidebar = document.querySelector('.app-sidebar');
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      
+      if (sidebar && sidebar.classList.contains('open')) {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+          toggleBtn.textContent = '☰';
+        }
+      }
+    });
+  </script>
+  
+</body>
+</html>

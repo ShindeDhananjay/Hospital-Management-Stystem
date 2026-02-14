@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Patient - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link active">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h2>New Patient Entry</h2>
+      </header>
+
+      <div class="table-box">
+        <form id="admissionForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Patient Name</label>
+              <input type="text" id="pName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="visitDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="pAge" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="pGender" class="form-control">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Contact No</label>
+              <input type="text" id="pContact" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Consultation Fees (₹)</label>
+              <input type="number" id="pFees" class="form-control" required>
+            </div>
+            <div class="form-group full-width">
+              <label>Diagnosis / Symptoms</label>
+              <input type="text" id="pDiagnosis" class="form-control" placeholder="e.g. Fever, Cold">
+            </div>
+            <div class="form-group full-width">
+              <label>Treatment / Medicine</label>
+              <textarea id="pTreatment" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 2rem; text-align: right;">
+            <button type="submit" class="btn-submit">Save Entry</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/addDak.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* ============================================
+   RESET.CSS - Browser Reset for DMS
+   Dak Management System (Government Application)
+   ============================================ */
+
+/* Box Model Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Root & HTML Reset */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Body Reset */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Remove list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Remove default link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Image reset */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Form elements reset */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* Button reset */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* Table reset */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+td,
+th {
+  padding: 0;
+  text-align: left;
+}
+
+/* Heading reset */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Paragraph reset */
+p {
+  margin: 0;
+}
+
+/* Remove default form field appearance */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Remove spinner from number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Remove default fieldset/legend styles */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+/* HR reset */
+hr {
+  border: none;
+  height: 1px;
+  background: #ddd;
+  margin: 0;
+}
+
+/* Address reset */
+address {
+  font-style: normal;
+}
+
+/* Code/Pre reset */
+code,
+pre {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Blockquote reset */
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+/* Selection color (optional - for better UX) */
+::selection {
+  background: rgba(0, 51, 153, 0.2);
+  color: inherit;
+}
+
+::-moz-selection {
+  background: rgba(0, 51, 153, 0.2);
+  color: inherit;
+}
+
+/* Focus outline reset (we'll add custom focus styles in theme.css) */
+:focus {
+  outline: none;
+}
+
+/* Disable text selection on buttons and labels */
+button,
+label {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Remove default dialog styles */
+dialog {
+  border: none;
+  padding: 0;
+}
+
+/* ============================================
+   END OF RESET.CSS
+   ============================================ */

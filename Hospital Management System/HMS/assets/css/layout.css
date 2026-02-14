@@ -1,0 +1,548 @@
+/* ============================================
+   LAYOUT.CSS - Fullscreen Layout System
+   Dak Management System (Government Application)
+   
+   Structure:
+   - Login Page (Centered)
+   - Dashboard Layout (Header + Sidebar + Content)
+   ============================================ */
+
+/* ============================================
+   LOGIN PAGE LAYOUT (index.html)
+   ============================================ */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #003399 0%, #0055cc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background pattern (optional government emblem watermark) */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.3;
+}
+
+/* Login Box */
+.login-box {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-emblem {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+.login-title {
+  font-size: var(--fs-2xl);
+  color: var(--primary-dark);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  font-size: var(--fs-sm);
+  color: var(--dark-grey);
+}
+
+.login-form {
+  margin-top: 2rem;
+}
+
+.login-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--dark-grey);
+}
+
+/* ============================================
+   DASHBOARD LAYOUT (dashboard.html, other pages)
+   ============================================ */
+
+/* Main App Wrapper - Fullscreen */
+.app-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ============================================
+   HEADER / TOP BAR
+   ============================================ */
+.app-header {
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(135deg, var(--bg-header) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-emblem {
+  width: 45px;
+  height: 45px;
+}
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title h1 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.header-title p {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--fs-base);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.user-role {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: all var(--transition-normal);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================
+   MAIN CONTENT AREA (Sidebar + Content)
+   ============================================ */
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 70px);
+}
+
+/* ============================================
+   SIDEBAR / NAVIGATION
+   ============================================ */
+.app-sidebar {
+  width: 260px;
+  background: var(--bg-sidebar);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 90;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  padding: 1.5rem 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  border-left: 4px solid transparent;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  gap: 1rem;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border-left-color: var(--accent-orange);
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border-left-color: var(--white);
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: var(--fs-md);
+  width: 24px;
+  text-align: center;
+}
+
+/* ============================================
+   CONTENT AREA
+   ============================================ */
+.app-content {
+  flex: 1;
+  background: var(--bg-body);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+}
+
+/* Content Header */
+.content-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.content-title {
+  font-size: var(--fs-2xl);
+  color: var(--primary-dark);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.content-breadcrumb {
+  font-size: var(--fs-sm);
+  color: var(--dark-grey);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.breadcrumb-separator {
+  color: var(--medium-grey);
+}
+
+/* Content Body */
+.content-body {
+  padding-bottom: 2rem;
+}
+
+/* ============================================
+   DASHBOARD STATS CARDS (Grid Layout)
+   ============================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary-dark);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card.stat-total {
+  border-left-color: var(--primary-dark);
+}
+
+.stat-card.stat-incoming {
+  border-left-color: var(--accent-green);
+}
+
+.stat-card.stat-outgoing {
+  border-left-color: var(--accent-orange);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stat-card.stat-total .stat-icon {
+  background: rgba(0, 51, 153, 0.1);
+  color: var(--primary-dark);
+}
+
+.stat-card.stat-incoming .stat-icon {
+  background: rgba(40, 167, 69, 0.1);
+  color: var(--accent-green);
+}
+
+.stat-card.stat-outgoing .stat-icon {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--accent-orange);
+}
+
+.stat-details {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: var(--fs-sm);
+  color: var(--dark-grey);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+}
+
+/* ============================================
+   FORM LAYOUTS
+   ============================================ */
+.form-container {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ============================================
+   TABLE CONTAINER
+   ============================================ */
+.table-container {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.table-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.table-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ============================================
+   FILTER BAR
+   ============================================ */
+.filter-bar {
+  background: var(--off-white);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.filter-select {
+  min-width: 180px;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--dark-grey);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.empty-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.empty-message {
+  font-size: var(--fs-base);
+  color: var(--dark-grey);
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   PRINT STYLES (Hidden on screen)
+   ============================================ */
+.print-header {
+  display: none;
+}
+
+@media print {
+  /* Hide everything except print content */
+  .app-header,
+  .app-sidebar,
+  .filter-bar,
+  .table-actions,
+  .btn,
+  .no-print {
+    display: none !important;
+  }
+  
+  .app-content {
+    padding: 0;
+  }
+  
+  .print-header {
+    display: block;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--primary-dark);
+    padding-bottom: 1rem;
+  }
+  
+  .table-container {
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  body {
+    background: white;
+  }
+}
+
+/* ============================================
+   END OF LAYOUT.CSS
+   ============================================ */

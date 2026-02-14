@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Records - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link active">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h2>Patient Records</h2>
+        <div class="actions" style="display: flex; gap: 10px; align-items: center;">
+          <select id="periodFilter" class="form-control" style="width: auto; padding: 8px; cursor: pointer;">
+            <option value="all">All Time</option>
+            <option value="this_month">This Month</option>
+            <option value="this_year">This Year</option>
+          </select>
+          <input type="text" id="searchPatient" placeholder="Search Name..." class="form-control" style="width: 200px;">
+          <button onclick="window.print()" class="btn-submit" style="padding: 8px 20px; background: #333;">Print</button>
+        </div>
+      </header>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Age/Gender</th>
+              <th>Diagnosis</th>
+              <th>Treatment</th>
+              <th class="text-right">Fees</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patient-table-body">
+            <!-- JS Populated -->
+          </tbody>
+          <tfoot>
+            <tr style="background: #f0f8f8; font-weight: bold;">
+              <td colspan="5" class="text-right">Total Fees:</td>
+              <td class="text-right" id="total-fees-display">₹0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/viewDak.js"></script>
+</body>
+</html>

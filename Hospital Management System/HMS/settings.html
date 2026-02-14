@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link active">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h2>System Settings</h2>
+      </header>
+
+      <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-label" style="margin-bottom: 1rem;">Data Backup & Restore</div>
+        <p style="margin-bottom: 1rem; color: #666;">Save your patient data to a file or restore from a backup.</p>
+        
+        <div style="display: flex; gap: 1rem;">
+          <button id="btnExport" class="btn-submit" style="background: #28a745;">Download Backup</button>
+          
+          <div style="position: relative;">
+            <button onclick="document.getElementById('fileImport').click()" class="btn-submit" style="background: #007bff;">Restore Backup</button>
+            <input type="file" id="fileImport" style="display: none;" accept=".json">
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left-color: #dc3545;">
+        <div class="card-label" style="margin-bottom: 1rem; color: #dc3545;">Danger Zone</div>
+        <p style="margin-bottom: 1rem; color: #666;">Permanently delete all patient records. This cannot be undone.</p>
+        <button id="btnClear" class="btn-submit" style="background: #dc3545;">Clear All Data</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

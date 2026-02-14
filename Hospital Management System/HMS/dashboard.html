@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+        <small class="doc-name-display">Dr. Shinde</small>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h2>Dashboard Overview</h2>
+        <div class="user-profile">
+          <span class="doc-name-display" style="font-weight: bold;"></span>
+          <span class="doc-qual-display" style="color: #666; font-size: 0.9rem;"></span>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="card">
+          <div class="card-label">Today's Income</div>
+          <div class="card-val" id="val-today">₹0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Monthly Income</div>
+          <div class="card-val" id="val-month">₹0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total Patients</div>
+          <div class="card-val" id="val-total-p">0</div>
+        </div>
+      </div>
+
+      <!-- Recent Patients -->
+      <div class="table-box">
+        <h3>Recent Patients</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Patient Name</th>
+              <th>Diagnosis</th>
+              <th class="text-right">Fees</th>
+            </tr>
+          </thead>
+          <tbody id="recent-table-body">
+            <!-- JS Populated -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

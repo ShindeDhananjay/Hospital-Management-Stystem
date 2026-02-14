@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Shinde Hospital</title>
+  <link rel="stylesheet" href="assets/css/hms_style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>Shinde Hospital</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="add_dak.html" class="nav-link">New Patient</a></li>
+        <li class="nav-item"><a href="view_dak.html" class="nav-link">Patient Records</a></li>
+        <li class="nav-item"><a href="expenses.html" class="nav-link">Expenses</a></li>
+        <li class="nav-item"><a href="report.html" class="nav-link">Profit & Income</a></li>
+        <li class="nav-item"><a href="settings.html" class="nav-link">Settings</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link active">About App</a></li>
+        <li class="nav-item"><a href="#" onclick="window.HMSAuth.handleLogout()" class="nav-link" style="color: #d9534f;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="table-box" style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <h1 style="color: var(--primary); margin-bottom: 1rem;">Shinde Hospital Management System</h1>
+        <p style="margin-bottom: 2rem;">Version 1.0.0 (Personal Edition)</p>
+        
+        <div style="text-align: left; background: #f9f9f9; padding: 2rem; border-radius: 8px;">
+          <h3 style="border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1rem;">Developer Information</h3>
+          <p><strong>Developed By:</strong> Shinde Dhananjay</p>
+          <p><strong>Contact:</strong> sdhananjay1299@gmail.com</p>
+          <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+            This application is designed for the personal use of Dr. Manik Shinde to manage daily patient records and analyze financial growth.
+          </p>
+          
+          <h3 style="border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1rem; margin-top: 2rem;">Key Features</h3>
+          <ul style="list-style: disc; padding-left: 1.5rem; color: #444; line-height: 1.6;">
+            <li><strong>Dashboard:</strong> Real-time overview of daily and monthly income.</li>
+            <li><strong>Patient Management:</strong> Digital admission and record keeping.</li>
+            <li><strong>Financial Analysis:</strong> Track growth with weekly and monthly breakdowns.</li>
+            <li><strong>Data Security:</strong> All data is stored locally on your device.</li>
+            <li><strong>Backup & Restore:</strong> Easily export your data to a file for safekeeping.</li>
+          </ul>
+
+          <h3 style="border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1rem; margin-top: 2rem;">Support</h3>
+          <p>For any technical issues or feature requests, please contact the developer via email.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

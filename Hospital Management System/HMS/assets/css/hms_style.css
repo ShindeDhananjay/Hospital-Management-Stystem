@@ -1,0 +1,130 @@
+/* ============================================
+   HMS_STYLE.CSS - Shinde Hospital Theme
+   ============================================ */
+:root {
+  --primary: #008080; /* Teal */
+  --primary-dark: #006666;
+  --secondary: #f0f8f8;
+  --text: #333;
+  --white: #ffffff;
+  --bg-body: #f4f7f6;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg-body); color: var(--text); }
+
+/* --- Login Page --- */
+.login-wrap {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, #004d4d 100%);
+}
+
+.login-card {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.h-logo { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+.h-title { color: var(--primary-dark); margin-bottom: 0.5rem; }
+.h-sub { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.5rem; text-align: left; }
+.form-control {
+  width: 100%; padding: 12px; border: 1px solid #ddd;
+  border-radius: 8px; font-size: 1rem; outline: none;
+}
+.form-control:focus { border-color: var(--primary); }
+
+.btn-login {
+  width: 100%; padding: 12px; background: var(--primary);
+  color: var(--white); border: none; border-radius: 8px;
+  font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+}
+.btn-login:hover { background: var(--primary-dark); }
+
+/* --- Layout --- */
+.app-container { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 250px; background: var(--white);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  display: flex; flex-direction: column;
+}
+
+.brand {
+  padding: 2rem; text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.nav-menu { list-style: none; padding: 1rem; }
+.nav-item { margin-bottom: 0.5rem; }
+.nav-link {
+  display: block; padding: 1rem; color: #666;
+  text-decoration: none; border-radius: 8px;
+  transition: 0.2s;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--secondary); color: var(--primary-dark); font-weight: 600;
+}
+
+.main-content { flex: 1; padding: 2rem; overflow-y: auto; }
+
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* --- Cards --- */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem; margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--white); padding: 1.5rem;
+  border-radius: 12px; box-shadow: var(--shadow);
+  border-left: 5px solid var(--primary);
+}
+
+.card-label { color: #888; font-size: 0.9rem; text-transform: uppercase; }
+.card-val { font-size: 2rem; font-weight: bold; color: var(--text); margin-top: 0.5rem; }
+
+/* --- Tables --- */
+.table-box { background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th { text-align: left; padding: 1rem; background: var(--secondary); color: var(--primary-dark); }
+td { padding: 1rem; border-bottom: 1px solid #eee; }
+.text-right { text-align: right; }
+
+/* --- Forms --- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.full-width { grid-column: span 2; }
+.btn-submit {
+  background: var(--primary); color: white; padding: 1rem 2rem;
+  border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .app-container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-width { grid-column: span 1; }
+}
+
+/* --- Print --- */
+@media print {
+  .sidebar, .actions, .btn-submit, .no-print { display: none !important; }
+  .app-container { display: block; height: auto; }
+  .main-content { padding: 0; overflow: visible; }
+}

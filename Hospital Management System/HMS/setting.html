@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Settings - Dak Management System">
+  <meta name="keywords" content="dak, government, settings, configuration">
+  <meta name="author" content="Government of India">
+  
+  <title>Settings - Dak Management System | Government of India</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/emblem.png">
+  
+  <!-- CSS Files - Link in Order -->
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+  
+  <!-- ============================================
+       APP WRAPPER (Fullscreen)
+       ============================================ -->
+  <div class="app-wrapper">
+    
+    <!-- ============================================
+         HEADER / TOP BAR
+         ============================================ -->
+    <header class="app-header">
+      
+      <!-- Header Left - Logo & Title -->
+      <div class="header-left">
+        <!-- Government Emblem -->
+        <svg class="header-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="#FFB81C" stroke="#003399" stroke-width="2"/>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="#003399" stroke-width="2"/>
+          <path d="M50 20 L55 35 L70 35 L58 45 L63 60 L50 50 L37 60 L42 45 L30 35 L45 35 Z" fill="#003399"/>
+          <text x="50" y="75" text-anchor="middle" fill="#003399" font-size="12" font-weight="bold">भारत</text>
+        </svg>
+        
+        <div class="header-title">
+          <h1>Dak Management System</h1>
+          <p>Government of India</p>
+        </div>
+      </div>
+      
+      <!-- Header Right - User Info & Logout -->
+      <div class="header-right">
+        
+        <!-- User Info -->
+        <div class="header-user">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin User</div>
+            <div class="user-role" id="userRole">Admin</div>
+          </div>
+        </div>
+        
+        <!-- Logout Button -->
+        <button class="logout-btn" id="logoutBtn">
+          <span>🚪</span> Logout
+        </button>
+        
+      </div>
+      
+    </header>
+    
+    <!-- ============================================
+         MAIN CONTENT AREA (Sidebar + Content)
+         ============================================ -->
+    <main class="app-main">
+      
+      <!-- ============================================
+           SIDEBAR NAVIGATION
+           ============================================ -->
+      <aside class="app-sidebar">
+        <nav class="sidebar-nav">
+          
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          
+          <a href="add_dak.html" class="nav-item">
+            <span class="nav-icon">➕</span>
+            <span>Add Dak</span>
+          </a>
+          
+          <a href="view_dak.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>View Dak</span>
+          </a>
+          
+          <a href="#" class="nav-item admin-only">
+            <span class="nav-icon">📈</span>
+            <span>Reports</span>
+          </a>
+          
+          <a href="settings.html" class="nav-item active admin-only">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </a>
+          
+        </nav>
+      </aside>
+      
+      <!-- ============================================
+           CONTENT AREA
+           ============================================ -->
+      <section class="app-content">
+        
+        <!-- Content Header -->
+        <div class="content-header">
+          <h2 class="content-title">System Settings</h2>
+          <div class="content-breadcrumb">
+            <span>Home</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>Settings</span>
+          </div>
+        </div>
+        
+        <!-- Content Body -->
+        <div class="content-body">
+          
+          <!-- Admin Only Access Notice -->
+          <div class="alert alert-info" style="margin-bottom: 2rem;">
+            <strong>ℹ️ Administrator Access Only</strong><br>
+            This page contains system settings and data management options. Only administrators can access this page.
+          </div>
+          
+          <!-- Department Information Settings -->
+          <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              🏛️ Department Information
+            </div>
+            <div class="card-body">
+              <form id="departmentForm">
+                
+                <div class="form-group">
+                  <label for="departmentName" class="form-label">Department Name</label>
+                  <input 
+                    type="text" 
+                    id="departmentName" 
+                    class="form-control" 
+                    placeholder="e.g., Government of India"
+                    value="Government of India"
+                  >
+                </div>
+                
+                <div class="form-group">
+                  <label for="officeName" class="form-label">Office Name</label>
+                  <input 
+                    type="text" 
+                    id="officeName" 
+                    class="form-control" 
+                    placeholder="e.g., Department of Administrative Reforms"
+                    value="Department of Administrative Reforms"
+                  >
+                </div>
+                
+                <div class="form-actions" style="justify-content: flex-start;">
+                  <button type="submit" class="btn btn-primary">
+                    💾 Save Changes
+                  </button>
+                </div>
+                
+              </form>
+            </div>
+          </div>
+          
+          <!-- Data Management -->
+          <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              💾 Data Management
+            </div>
+            <div class="card-body">
+              
+              <!-- Storage Usage Info -->
+              <div style="background: var(--off-white); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 0.75rem; font-size: var(--fs-base);">📊 Storage Information</h4>
+                <table style="width: 100%; font-size: var(--fs-sm);">
+                  <tr>
+                    <td style="padding: 0.375rem 0; color: var(--dark-grey);">Total Records:</td>
+                    <td style="padding: 0.375rem 0; font-weight: 600;" id="totalRecordsCount">0</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.375rem 0; color: var(--dark-grey);">Storage Used:</td>
+                    <td style="padding: 0.375rem 0; font-weight: 600;" id="storageUsed">0 KB</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.375rem 0; color: var(--dark-grey);">System Version:</td>
+                    <td style="padding: 0.375rem 0; font-weight: 600;">v1.0.0</td>
+                  </tr>
+                </table>
+              </div>
+              
+              <!-- Data Actions -->
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                
+                <button class="btn btn-success" onclick="exportData()">
+                  📥 Export Data
+                </button>
+                
+                <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                  📤 Import Data
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                
+                <button class="btn btn-danger" onclick="clearAllData()">
+                  🗑️ Clear All Data
+                </button>
+                
+              </div>
+              
+              <div style="margin-top: 1rem; font-size: var(--fs-sm); color: var(--dark-grey);">
+                <strong>⚠️ Warning:</strong> Clearing all data will permanently delete all Dak records. This action cannot be undone. Export your data before clearing.
+              </div>
+              
+            </div>
+          </div>
+          
+          <!-- User Management -->
+          <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              👥 User Management
+            </div>
+            <div class="card-body">
+              
+              <div style="background: var(--off-white); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+                <h4 style="margin-bottom: 0.5rem; font-size: var(--fs-base);">Default User Accounts</h4>
+                <ul style="margin: 0; padding-left: 1.5rem; font-size: var(--fs-sm); color: var(--dark-grey);">
+                  <li style="margin-bottom: 0.375rem;">Admin: <code style="background: #fff; padding: 2px 6px; border-radius: 3px;">admin / admin123</code></li>
+                  <li>Clerk: <code style="background: #fff; padding: 2px 6px; border-radius: 3px;">clerk / clerk123</code></li>
+                </ul>
+              </div>
+              
+              <p style="font-size: var(--fs-sm); color: var(--dark-grey); margin: 0;">
+                User credentials are stored in browser local storage. To change passwords or add new users, you'll need to manually update the localStorage data.
+              </p>
+              
+            </div>
+          </div>
+          
+          <!-- System Information -->
+          <div class="card">
+            <div class="card-header">
+              ℹ️ System Information
+            </div>
+            <div class="card-body">
+              
+              <table style="width: 100%; font-size: var(--fs-sm);">
+                <tr>
+                  <td style="padding: 0.5rem; color: var(--dark-grey); border-bottom: 1px solid var(--border-light);">Application Name:</td>
+                  <td style="padding: 0.5rem; font-weight: 600; border-bottom: 1px solid var(--border-light);">Dak Management System</td>
+                </tr>
+                <tr style="background: var(--off-white);">
+                  <td style="padding: 0.5rem; color: var(--dark-grey); border-bottom: 1px solid var(--border-light);">Version:</td>
+                  <td style="padding: 0.5rem; font-weight: 600; border-bottom: 1px solid var(--border-light);">1.0.0</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem; color: var(--dark-grey); border-bottom: 1px solid var(--border-light);">Technology:</td>
+                  <td style="padding: 0.5rem; font-weight: 600; border-bottom: 1px solid var(--border-light);">HTML, CSS, JavaScript + LocalStorage</td>
+                </tr>
+                <tr style="background: var(--off-white);">
+                  <td style="padding: 0.5rem; color: var(--dark-grey); border-bottom: 1px solid var(--border-light);">Database:</td>
+                  <td style="padding: 0.5rem; font-weight: 600; border-bottom: 1px solid var(--border-light);">Browser LocalStorage (Offline)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem; color: var(--dark-grey);">Developed By:</td>
+                  <td style="padding: 0.5rem; font-weight: 600;">Government of India - NIC</td>
+                </tr>
+              </table>
+              
+            </div>
+          </div>
+          
+        </div>
+        
+      </section>
+      
+    </main>
+    
+  </div>
+  
+  <!-- Mobile Menu Toggle Button (Visible only on mobile) -->
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()">
+    ☰
+  </button>
+  
+  <!-- ============================================
+       JAVASCRIPT FILES - Link in Order
+       ============================================ -->
+  
+  <!-- Core backend files -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- Settings Page Scripts -->
+  <script>
+    // ============================================
+    // SETTINGS PAGE INITIALIZATION
+    // ============================================
+    
+    // Protect page - Admin only
+    window.DakAuth.protectPage();
+    
+    // Restrict to Admin role only
+    const user = window.DakStorage.getCurrentUser();
+    if (user && user.role !== 'Admin') {
+      alert('Access Denied: This page is only accessible to Admin users.');
+      window.location.href = 'dashboard.html';
+    }
+    
+    // Load storage info on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadStorageInfo();
+      loadDepartmentSettings();
+    });
+    
+    // ============================================
+    // LOAD STORAGE INFORMATION
+    // ============================================
+    
+    function loadStorageInfo() {
+      try {
+        const storageInfo = window.DakStorage.getStorageUsage();
+        
+        document.getElementById('totalRecordsCount').textContent = storageInfo.dakRecordsCount;
+        document.getElementById('storageUsed').textContent = storageInfo.totalSizeKB + ' KB';
+        
+      } catch (error) {
+        console.error('Error loading storage info:', error);
+      }
+    }
+    
+    // ============================================
+    // DEPARTMENT SETTINGS
+    // ============================================
+    
+    function loadDepartmentSettings() {
+      try {
+        const settings = window.DakStorage.getAppSettings();
+        
+        if (settings.departmentName) {
+          document.getElementById('departmentName').value = settings.departmentName;
+        }
+        
+        if (settings.officeName) {
+          document.getElementById('officeName').value = settings.officeName;
+        }
+        
+      } catch (error) {
+        console.error('Error loading department settings:', error);
+      }
+    }
+    
+    // Handle department form submission
+    document.getElementById('departmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const departmentName = document.getElementById('departmentName').value.trim();
+      const officeName = document.getElementById('officeName').value.trim();
+      
+      if (!departmentName || !officeName) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      try {
+        window.DakStorage.updateAppSettings({
+          departmentName: departmentName,
+          officeName: officeName
+        });
+        
+        alert('✅ Settings saved successfully!');
+        
+      } catch (error) {
+        console.error('Error saving settings:', error);
+        alert('❌ Failed to save settings. Please try again.');
+      }
+    });
+    
+    // ============================================
+    // EXPORT DATA
+    // ============================================
+    
+    function exportData() {
+      try {
+        const jsonData = window.DakStorage.exportAllData();
+        
+        if (!jsonData) {
+          alert('❌ Failed to export data');
+          return;
+        }
+        
+        // Create download link
+        const blob = new Blob([jsonData], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `dak_management_backup_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        alert('✅ Data exported successfully!');
+        
+      } catch (error) {
+        console.error('Error exporting data:', error);
+        alert('❌ Failed to export data. Please try again.');
+      }
+    }
+    
+    // ============================================
+    // IMPORT DATA
+    // ============================================
+    
+    function importData(event) {
+      const file = event.target.files[0];
+      
+      if (!file) return;
+      
+      if (file.type !== 'application/json') {
+        alert('❌ Please select a valid JSON file');
+        return;
+      }
+      
+      if (!confirm('⚠️ Warning: Importing data will replace all existing data. Do you want to continue?')) {
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        try {
+          const jsonData = e.target.result;
+          const success = window.DakStorage.importData(jsonData);
+          
+          if (success) {
+            alert('✅ Data imported successfully! Refreshing page...');
+            location.reload();
+          } else {
+            alert('❌ Failed to import data. Please check the file format.');
+          }
+          
+        } catch (error) {
+          console.error('Error importing data:', error);
+          alert('❌ Failed to import data. Invalid file format.');
+        }
+      };
+      
+      reader.readAsText(file);
+      
+      // Reset file input
+      event.target.value = '';
+    }
+    
+    // ============================================
+    // CLEAR ALL DATA
+    // ============================================
+    
+    function clearAllData() {
+      if (!confirm('⚠️ WARNING: This will permanently delete ALL Dak records. This action CANNOT be undone!\n\nAre you absolutely sure?')) {
+        return;
+      }
+      
+      if (!confirm('⚠️ FINAL CONFIRMATION: All data will be lost forever. Have you exported your data?\n\nClick OK to proceed with deletion.')) {
+        return;
+      }
+      
+      try {
+        const success = window.DakStorage.clearAllData();
+        
+        if (success) {
+          alert('✅ All data cleared successfully! Refreshing page...');
+          location.reload();
+        } else {
+          alert('❌ Failed to clear data. Please try again.');
+        }
+        
+      } catch (error) {
+        console.error('Error clearing data:', error);
+        alert('❌ Failed to clear data. Please try again.');
+      }
+    }
+    
+    // ============================================
+    // MOBILE MENU TOGGLE
+    // ============================================
+    
+    function toggleMobileMenu() {
+      const sidebar = document.querySelector('.app-sidebar');
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      
+      if (sidebar) {
+        sidebar.classList.toggle('open');
+        toggleBtn.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+      }
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const sidebar = document.querySelector('.app-sidebar');
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      
+      if (sidebar && sidebar.classList.contains('open')) {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+          toggleBtn.textContent = '☰';
+        }
+      }
+    });
+    
+  </script>
+  
+</body>
+</html>
+
+<!-- ============================================
+     SETTINGS PAGE COMPLETE
+     
+     Features:
+     - Department information editing
+     - Data export (JSON download)
+     - Data import (JSON upload)
+     - Clear all data (with double confirmation)
+     - Storage usage display
+     - System information
+     - Admin-only access
+     
+     Next files to create:
+     - add_dak.html
+     - addDak.js
+     - view_dak.html
+     - viewDak.js
+     - filter.js
+     - print.js
+     ============================================ -->
